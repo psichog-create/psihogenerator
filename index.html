@@ -5,6 +5,7 @@
   <title>Психогенератор</title>
   <link rel="preload" as="image" href="assets/hero-fast.webp" media="(min-width: 601px)" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
+  <style media="(min-width: 601px)">.desktop{visibility:hidden}.desktop.images-ready{visibility:visible}</style>
   <main>
     <div class="desktop">
       <section aria-label="Главная" id="home">
@@ -134,6 +135,14 @@
       }
     }
     loadLayoutImages();
+    const desktop = document.querySelector('.desktop');
+    if (!mobileLayout.matches) {
+      Promise.allSettled(Array.from(desktop.querySelectorAll('img'), img => img.decode()))
+        .then(() => desktop.classList.add('images-ready'));
+      setTimeout(() => desktop.classList.add('images-ready'), 6000);
+    } else {
+      desktop.classList.add('images-ready');
+    }
     mobileLayout.addEventListener('change', loadLayoutImages);
   </script>
   <script src="script.js"></script>

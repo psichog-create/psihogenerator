@@ -1,0 +1,35 @@
+name: Fast desktop
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fast-desktop.yml']
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install Pillow
+      - run: |
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text()
+          original='assets/568f9390f3d82279ad22.jpg'
+          target='assets/hero-fast.webp'
+          with Image.open(original) as im:
+              im.thumbnail((1440, 1440))
+              im.save(target, 'WEBP', quality=76, method=6)
+          print('Hero bytes:',Path(target).stat().st_size)
+          s=s.replace('assets/568f9390f3d82279ad22.webp',target)
+          s=s.replace('<link rel="stylesheet"', '<link rel="preload" as="image" href="'+target+'" media="(min-width: 601px)" fetchpriority="high">\n  <link rel="stylesheet"',1)
+          p.write_text(s)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets/hero-fast.webp
+          git commit -m "Preload compressed desktop hero"
+          git push

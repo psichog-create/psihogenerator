@@ -1,0 +1,47 @@
+name: Split embedded site
+on:
+  workflow_dispatch:
+  push:
+    branches: [site-refactor]
+    paths: ['.github/workflows/split-site.yml']
+permissions:
+  contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original images and code
+        run: |
+          python3 - <<'PY'
+          import re, base64, hashlib
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          assets = Path('assets')
+          assets.mkdir(exist_ok=True)
+          def extract(m):
+              kind, encoded = m.groups()
+              data = base64.b64decode(encoded, validate=True)
+              ext = {'jpeg':'jpg','png':'png','webp':'webp','gif':'gif'}[kind]
+              name = hashlib.sha256(data).hexdigest()[:20]+'.'+ext
+              (assets/name).write_bytes(data)
+              return 'assets/'+name
+          s, count = re.subn(r'data:image/(jpeg|png|webp|gif);base64,([A-Za-z0-9+/=]+)', extract, s)
+          assert count > 0
+          assert 'data:image/' not in s
+          styles = re.findall(r'<style>(.*?)</style>', s, re.S)
+          assert len(styles)==1
+          Path('style.css').write_text(styles[0], encoding='utf-8')
+          s = re.sub(r'<style>.*?</style>', '<link rel="stylesheet" href="style.css">', s, count=1, flags=re.S)
+          p.write_text(s, encoding='utf-8')
+          print('Extracted',count,'image references')
+          PY
+      - name: Commit only on test branch
+        if: github.ref == 'refs/heads/site-refactor'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html style.css assets
+          git commit -m "Extract embedded site assets"
+          git push origin HEAD:site-refactor

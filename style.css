@@ -1,4 +1,388 @@
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#000;color:white;font:16px monospace}main{max-width:1440px;margin:auto}section,.mobile{position:relative}img{display:block;width:100%;height:auto}.hit{position:absolute;display:block}.hit:focus-visible{outline:2px solid #fff}.mobile,.menu,nav{display:none}@media(pointer:fine){body,a,button{cursor:url(assets/c38ce53f19086c5f1bd6.png) 27 24,auto}}@media(max-width:600px){.desktop{display:none}.mobile,.menu{display:block}.mobile span{position:absolute;left:0}.menu{position:absolute;right:5%;top:0.35%;width:12%;height:.9%;background:transparent;border:0}nav{display:none;position:fixed;top:10px;right:10px;background:#171717;padding:20px;z-index:5}nav.open{display:grid;gap:14px}nav a{color:#fde425}}#home .fly-clean-yellow{position:absolute;pointer-events:none;left:53.65%;top:46.8%;width:3.47%;height:2.94%;background:#ffe423}#home .fly-clean-photo{position:absolute;pointer-events:none;left:53.65%;top:49.8%;width:3.12%;height:3.1%;background-repeat:no-repeat;background-size:3200% 3225.806%;background-position:55.38% 54.55%}#music{aspect-ratio:1440/1054;container-type:inline-size;background:#000}.music-art{position:absolute;height:auto}.tracks,.listen-label{position:absolute;margin:0;padding:0;font-size:1.4cqw;line-height:2.29cqw;font-family:monospace;font-weight:400}.tracks{list-style:none;left:36.67%;top:57.5%}.listen-label{left:56.67%;top:57.5%}
-body{background:#1d191a}#music{aspect-ratio:auto;background:#1d191a}#music>img{position:static;width:100%;height:auto}
-#music{container-type:inline-size}.live-tracks{position:absolute;left:37%;top:57.5%;list-style:none;padding:0;margin:0;font:400 1.39cqw/2.29cqw "Roboto Mono",monospace;color:#fff}.live-sub{position:absolute;left:43.6%;top:46.5%;width:27.5%;height:18%;display:flex;gap:1%;font-size:clamp(9px,1.3vw,19px)}.live-sub input,.live-sub button{background:#000;color:#fde425;border:1px solid #fde425;font:inherit;min-width:0}.live-sub input{flex:1;padding:0 4%}.live-sub button{width:17%}.sub-status{position:absolute;left:43.6%;top:70%;font-size:12px;color:white}.hit:focus-visible{outline:2px solid #fde425}.hit:hover{outline:1px solid #fde425}#shop,.mobile-video{container-type:inline-size;overflow:hidden}.video-title{position:absolute;left:9%;top:5.8%;width:13%;height:auto}.video-title svg{display:block;width:100%}.video-screen{position:absolute;left:30.8%;top:24.7%;width:33%;height:44%;border-radius:8%;background:radial-gradient(ellipse,#292426,#080708 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8%;color:#fde425;font-size:1.3cqw}.video-play{border:2px solid #f23f02;background:#171415;color:#f23f02;border-radius:50%;width:15%;aspect-ratio:1;font-size:3cqw;padding:0}.video-link{position:absolute;left:42.5%;top:82%;width:16%;height:8.5%;display:grid;place-items:center;background:#fde425;color:#151515;text-decoration:none;font-size:1.3cqw;text-align:center}.video-nav{background:#050505;color:#fff;text-decoration:none;text-align:center;display:grid;place-items:center;font-size:clamp(8px,1vw,15px)}.mobile-video{position:absolute;top:54.062649%;height:12.402608%;width:100%;background:#1d191a;display:flex;align-items:center}.mobile-video>img{width:100%;height:100%;object-fit:cover}.mobile-video .video-title{width:28%;top:6%;left:8%}.mobile-video .video-screen{left:18%;top:28%;width:57%;height:40%}.mobile-video .video-link{left:25%;width:50%;font-size:4cqw}.mobile-video .video-play{width:23%;font-size:6cqw}.mobile-video .video-screen span{position:static;font-size:3cqw}.video-screen iframe{width:100%;height:100%;border:0;display:block;border-radius:inherit}.video-screen.playing{overflow:hidden;padding:0;gap:0;background:#000}/* Fit player to CRT glass, preserving cabinet. */
-.video-screen{left:30.3%;top:24.6%;width:33.7%;height:46.2%;border-radius:8% / 10%;overflow:hidden;box-sizing:border-box}.video-screen.playing{display:block}.video-screen iframe{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0}.mobile-video>img{object-fit:fill}.mobile-video .video-screen{left:30.3%;top:24.6%;width:33.7%;height:46.2%;border-radius:8% / 10%}.mobile-video .video-screen span{font-size:2cqw}
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:#000;
+  color:white;
+  font:16px monospace;
+}
+
+main {
+  max-width:1440px;
+  margin:auto;
+}
+
+section,.mobile {
+  position:relative;
+}
+
+img {
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.hit {
+  position:absolute;
+  display:block;
+}
+
+.hit:focus-visible {
+  outline:2px solid #fff;
+}
+
+.mobile,.menu,nav {
+  display:none;
+}
+
+@media(pointer:fine) {
+  body,a,button {
+    cursor:url(assets/c38ce53f19086c5f1bd6.png) 27 24,auto;
+  }
+}
+
+@media(max-width:600px) {
+  .desktop {
+    display:none;
+  }
+  .mobile,.menu {
+    display:block;
+  }
+  .mobile span {
+    position:absolute;
+    left:0;
+  }
+  .menu {
+    position:absolute;
+    right:5%;
+    top:0.35%;
+    width:12%;
+    height:.9%;
+    background:transparent;
+    border:0;
+  }
+  nav {
+    display:none;
+    position:fixed;
+    top:10px;
+    right:10px;
+    background:#171717;
+    padding:20px;
+    z-index:5;
+  }
+  nav.open {
+    display:grid;
+    gap:14px;
+  }
+  nav a {
+    color:#fde425;
+  }
+}
+
+#home .fly-clean-yellow {
+  position:absolute;
+  pointer-events:none;
+  left:53.65%;
+  top:46.8%;
+  width:3.47%;
+  height:2.94%;
+  background:#ffe423;
+}
+
+#home .fly-clean-photo {
+  position:absolute;
+  pointer-events:none;
+  left:53.65%;
+  top:49.8%;
+  width:3.12%;
+  height:3.1%;
+  background-repeat:no-repeat;
+  background-size:3200% 3225.806%;
+  background-position:55.38% 54.55%;
+}
+
+#music {
+  aspect-ratio:1440/1054;
+  container-type:inline-size;
+  background:#000;
+}
+
+.music-art {
+  position:absolute;
+  height:auto;
+}
+
+.tracks,.listen-label {
+  position:absolute;
+  margin:0;
+  padding:0;
+  font-size:1.4cqw;
+  line-height:2.29cqw;
+  font-family:monospace;
+  font-weight:400;
+}
+
+.tracks {
+  list-style:none;
+  left:36.67%;
+  top:57.5%;
+}
+
+.listen-label {
+  left:56.67%;
+  top:57.5%;
+}
+
+body {
+  background:#1d191a;
+}
+
+#music {
+  aspect-ratio:auto;
+  background:#1d191a;
+}
+
+#music>img {
+  position:static;
+  width:100%;
+  height:auto;
+}
+
+#music {
+  container-type:inline-size;
+}
+
+.live-tracks {
+  position:absolute;
+  left:37%;
+  top:57.5%;
+  list-style:none;
+  padding:0;
+  margin:0;
+  font:400 1.39cqw/2.29cqw "Roboto Mono",monospace;
+  color:#fff;
+}
+
+.live-sub {
+  position:absolute;
+  left:43.6%;
+  top:46.5%;
+  width:27.5%;
+  height:18%;
+  display:flex;
+  gap:1%;
+  font-size:clamp(9px,1.3vw,19px);
+}
+
+.live-sub input,.live-sub button {
+  background:#000;
+  color:#fde425;
+  border:1px solid #fde425;
+  font:inherit;
+  min-width:0;
+}
+
+.live-sub input {
+  flex:1;
+  padding:0 4%;
+}
+
+.live-sub button {
+  width:17%;
+}
+
+.sub-status {
+  position:absolute;
+  left:43.6%;
+  top:70%;
+  font-size:12px;
+  color:white;
+}
+
+.hit:focus-visible {
+  outline:2px solid #fde425;
+}
+
+.hit:hover {
+  outline:1px solid #fde425;
+}
+
+#shop,.mobile-video {
+  container-type:inline-size;
+  overflow:hidden;
+}
+
+.video-title {
+  position:absolute;
+  left:9%;
+  top:5.8%;
+  width:13%;
+  height:auto;
+}
+
+.video-title svg {
+  display:block;
+  width:100%;
+}
+
+.video-screen {
+  position:absolute;
+  left:30.8%;
+  top:24.7%;
+  width:33%;
+  height:44%;
+  border-radius:8%;
+  background:radial-gradient(ellipse,#292426,#080708 78%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8%;
+  color:#fde425;
+  font-size:1.3cqw;
+}
+
+.video-play {
+  border:2px solid #f23f02;
+  background:#171415;
+  color:#f23f02;
+  border-radius:50%;
+  width:15%;
+  aspect-ratio:1;
+  font-size:3cqw;
+  padding:0;
+}
+
+.video-link {
+  position:absolute;
+  left:42.5%;
+  top:82%;
+  width:16%;
+  height:8.5%;
+  display:grid;
+  place-items:center;
+  background:#fde425;
+  color:#151515;
+  text-decoration:none;
+  font-size:1.3cqw;
+  text-align:center;
+}
+
+.video-nav {
+  background:#050505;
+  color:#fff;
+  text-decoration:none;
+  text-align:center;
+  display:grid;
+  place-items:center;
+  font-size:clamp(8px,1vw,15px);
+}
+
+.mobile-video {
+  position:absolute;
+  top:54.062649%;
+  height:12.402608%;
+  width:100%;
+  background:#1d191a;
+  display:flex;
+  align-items:center;
+}
+
+.mobile-video>img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.mobile-video .video-title {
+  width:28%;
+  top:6%;
+  left:8%;
+}
+
+.mobile-video .video-screen {
+  left:18%;
+  top:28%;
+  width:57%;
+  height:40%;
+}
+
+.mobile-video .video-link {
+  left:25%;
+  width:50%;
+  font-size:4cqw;
+}
+
+.mobile-video .video-play {
+  width:23%;
+  font-size:6cqw;
+}
+
+.mobile-video .video-screen span {
+  position:static;
+  font-size:3cqw;
+}
+
+.video-screen iframe {
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  border-radius:inherit;
+}
+
+.video-screen.playing {
+  overflow:hidden;
+  padding:0;
+  gap:0;
+  background:#000;
+}
+
+/* Fit player to CRT glass, preserving cabinet. */
+.video-screen {
+  left:30.3%;
+  top:24.6%;
+  width:33.7%;
+  height:46.2%;
+  border-radius:8% / 10%;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+
+.video-screen.playing {
+  display:block;
+}
+
+.video-screen iframe {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  border:0;
+  border-radius:0;
+}
+
+.mobile-video>img {
+  object-fit:fill;
+}
+
+.mobile-video .video-screen {
+  left:30.3%;
+  top:24.6%;
+  width:33.7%;
+  height:46.2%;
+  border-radius:8% / 10%;
+}
+
+.mobile-video .video-screen span {
+  font-size:2cqw;
+}
+

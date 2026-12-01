@@ -276,16 +276,18 @@ body {
 
 .video-nav {
   background:#050505;
-  color:#fff;
+  color:#ddd;
   text-decoration:none;
   text-align:center;
   display:grid;
   place-items:center;
-  font-family:Arial,sans-serif;
+  font-family:monospace;
   font-weight:400;
-  font-size:clamp(8px,1.05vw,15px);
+  font-size:2.08cqw;
   line-height:1;
+  padding-top:0.65cqw;
 }
+#home { container-type:inline-size; }
 
 .mobile-video {
   position:absolute;

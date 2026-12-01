@@ -1,0 +1,40 @@
+name: Native preview
+on:
+  push:
+    branches: [native-html-redesign]
+    paths: ['.github/workflows/native-preview.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install Pillow
+      - run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          out=Path('preview')
+          out.mkdir(exist_ok=True)
+          def crop(name,source,box):
+              im=Image.open('assets/'+source).convert('RGB')
+              w,h=im.size
+              im=im.crop(tuple(int(v*d) for v,d in zip(box,(w,h,w,h))))
+              im.thumbnail((1440,1000))
+              im.save(out/(name+'.webp'),quality=85,method=6)
+          crop('band','a279fd57bd46fcb0583b.png',(.25,.22,1,1))
+          crop('group','03b8b3551fd8046fce93.png',(0,0,1,.86))
+          crop('fish','3c65f39b69260c136de4.png',(.62,0,1,1))
+          for i in range(3):
+              x=.09+i*.28
+              crop('gallery'+str(i),'1430cf2ee3172c6b65ff.png',(x,.19,x+.26,.36))
+          for i,(x,y,w,h) in enumerate([(.06,.20,.14,.20),(.22,.20,.14,.20),(.37,.13,.26,.34),(.65,.20,.14,.20),(.80,.20,.14,.20)]):
+              crop('album'+str(i),'27be6117efb21367ee97.png',(x,y,x+w,y+h))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview
+          git commit -m "Extract compact photographic artwork"
+          git push

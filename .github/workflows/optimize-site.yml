@@ -1,0 +1,45 @@
+name: Optimize site images
+on:
+  push:
+    branches: [site-speed]
+    paths: ['.github/workflows/optimize-site.yml']
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install Pillow
+      - run: |
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import re
+          p=Path('index.html')
+          s=p.read_text()
+          for f in Path('assets').glob('*'):
+              if f.suffix.lower() not in ('.png','.jpg','.jpeg') or str(f) not in s:
+                  continue
+              dest=f.with_suffix('.webp')
+              with Image.open(f) as im:
+                  im.save(dest, 'WEBP', quality=90, method=6)
+              if dest.stat().st_size < f.stat().st_size:
+                  s=s.replace(str(f),str(dest))
+                  print(f, f.stat().st_size, dest.stat().st_size)
+              else:
+                  dest.unlink()
+          def attrs(m):
+              tag=m.group()
+              if 'loading=' in tag: return tag
+              first='alt="Главная"' in tag or 'alt="Мобильный макет' in tag
+              return tag.replace('<img','<img decoding="async" '+('fetchpriority="high"' if first else 'loading="lazy"'),1)
+          s=re.sub(r'<img\b[^>]*>',attrs,s)
+          p.write_text(s)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets
+          git commit -m "Optimize images and defer below-fold loading"
+          git push origin HEAD:site-speed

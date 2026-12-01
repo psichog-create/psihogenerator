@@ -281,7 +281,10 @@ body {
   text-align:center;
   display:grid;
   place-items:center;
-  font-size:clamp(8px,1vw,15px);
+  font-family:Arial,sans-serif;
+  font-weight:400;
+  font-size:clamp(8px,1.05vw,15px);
+  line-height:1;
 }
 
 .mobile-video {

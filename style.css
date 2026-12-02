@@ -391,3 +391,14 @@ body {
   font-size:2cqw;
 }
 
+
+/* Mobile video: preserve the original artwork proportions inside the tall mockup slot. */
+@media(max-width:600px){
+.mobile-video{display:block;background:#1d191a;overflow:hidden}
+.mobile-video>img{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1440/819;object-fit:contain;transform:translateY(-50%)}
+.mobile-video .video-title{left:9%;top:calc(50% - 25.2cqw);width:13%}
+.mobile-video .video-screen{left:30.3%;top:calc(50% - 14.45cqw);width:33.7%;height:26.28cqw;border-radius:8% / 10%}
+.mobile-video .video-play{width:15%;font-size:3cqw}
+.mobile-video .video-screen span{font-size:1.3cqw}
+.mobile-video .video-link{left:32%;top:calc(50% + 30cqw);width:36%;height:9cqw;font-size:3cqw}
+}

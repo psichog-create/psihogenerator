@@ -26,7 +26,7 @@
       </section>
       <section aria-label="Дискография" id="music">
         <img decoding="async" loading="eager" alt="Дискография" height="1054" data-desktop-src="assets/27be6117efb21367ee97-compact.webp" width="1440"/>
-        <ol aria-label="Список песен" class="live-tracks">
+        <div class="album-carousel" role="group" aria-label="Обложки альбомов"><button type="button" aria-label="Альбом 1" style="background-size:712.8712871287129% 521.7821782178218%;background-position:6.78513731825525% 25.11737089201878%"></button><button type="button" aria-label="Альбом 2" style="background-size:712.8712871287129% 521.7821782178218%;background-position:24.55573505654281% 25.11737089201878%"></button><button type="button" aria-label="Альбом 3" style="background-size:376.9633507853403% 275.91623036649213%;background-position:49.52741020793951% 18.452380952380953%"></button><button type="button" aria-label="Альбом 4" style="background-size:712.8712871287129% 521.7821782178218%;background-position:74.63651050080774% 25.11737089201878%"></button><button type="button" aria-label="Альбом 5" style="background-size:712.8712871287129% 521.7821782178218%;background-position:92.40710823909531% 25.11737089201878%"></button></div><ol aria-label="Список песен" class="live-tracks">
           <li>Кто-то</li>
           <li>Сквозь это время</li>
           <li>Вирус</li>
@@ -144,4 +144,4 @@
     mobileLayout.addEventListener('change', loadLayoutImages);
   </script>
   <script src="script.js"></script>
-</html>
+<script>(()=>{const el=document.querySelector('.album-carousel');const cards=[...el.querySelectorAll('button')];let active=2;function render(){cards.forEach((b,i)=>{let d=(i-active+7)%5-2;b.style.setProperty('--offset',d===0?0:Math.sign(d)*(Math.abs(d)===1?.74:1.28));b.style.setProperty('--scale',d===0?1:.53);b.style.setProperty('--depth',3-Math.abs(d));b.style.setProperty('--opacity',1);b.setAttribute('aria-pressed',String(i===active))})}cards.forEach((b,i)=>b.addEventListener('click',()=>{active=i;render()}));function step(d){active=(active+d+5)%5;render()}el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1);cards[active].focus()}});let x=0;el.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});el.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>30)step(dx<0?1:-1)},{passive:true});let last=0;el.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){e.preventDefault();if(Date.now()-last>350){step((e.deltaX||e.deltaY)>0?1:-1);last=Date.now()}}},{passive:false});render()})();</script></html>
